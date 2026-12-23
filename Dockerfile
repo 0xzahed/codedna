@@ -7,7 +7,7 @@ COPY web/ ./
 RUN npm run build
 
 # Build stage for Go CLI & Server
-FROM golang:1.23-alpine AS go-builder
+FROM golang:1.26-alpine AS go-builder
 RUN apk add --no-cache build-base git
 WORKDIR /app
 COPY go.mod go.sum ./
