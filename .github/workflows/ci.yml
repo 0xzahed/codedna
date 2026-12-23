@@ -24,11 +24,14 @@ jobs:
     steps:
       - name: Checkout CodeDNA
         uses: actions/checkout@v4
+        with:
+          # Pull requests are checked out without a branch name, which TestGitDetection needs.
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.23'
+          go-version: '1.26'
           cache: true
 
       - name: Setup Node.js
